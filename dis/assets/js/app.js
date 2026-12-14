@@ -160,7 +160,13 @@
     var box = document.querySelector('[data-hero-media]');
     if (!img || !box) return;
     var src = get(cfg, 'hero.image');
+    var wide = get(cfg, 'hero.imageWide');
     var alt = get(cfg, 'hero.imageAlt') || get(cfg, 'brand.name');
+    var srcEl = document.querySelector('[data-hero-wide]');
+    if (srcEl) {
+      if (wide) srcEl.setAttribute('srcset', wide);
+      else srcEl.remove();
+    }
     if (src) img.setAttribute('src', src);
     if (alt) img.setAttribute('alt', alt);
     bindMediaFallback(img, box, get(cfg, 'brand.name'));
@@ -203,7 +209,7 @@
       }).join('') : '';
       var href = waLink(prefix + s.title);
       return (
-        '<article class="service-card">' +
+        '<article class="line-card service-card">' +
           '<div class="service-head">' +
             '<h3 class="service-title">' + esc(s.title) + '</h3>' +
             (s.popular ? '<span class="service-tag">Популярно</span>' : '') +
@@ -215,7 +221,7 @@
               specRow('Цена', 'от\u00A0' + fmtPrice(s.priceFrom)) +
               specRow('Срок', s.duration) +
             '</div>' +
-            '<a class="btn btn--secondary-light btn--full" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+            '<a class="btn btn--secondary-dark btn--full" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
               '<span>Уточнить цену</span>' +
             '</a>' +
           '</div>' +
@@ -271,7 +277,7 @@
     }
     list.innerHTML = items.map(function (a) {
       return (
-        '<article class="adv-card">' +
+        '<article class="line-card adv-card">' +
           '<div class="adv-icon">' + icon(a.icon || 'check', 22) + '</div>' +
           '<h3 class="adv-title">' + esc(a.title) + '</h3>' +
           '<p class="adv-text">' + esc(a.text) + '</p>' +
@@ -305,7 +311,7 @@
     }
     list.innerHTML = items.map(function (r) {
       return (
-        '<article class="review-card">' +
+        '<article class="line-card review-card">' +
           '<div class="review-top">' +
             '<div class="reviews-stars" aria-label="Оценка ' + esc(r.rating) + ' из 5">' + renderStars(r.rating, 14) + '</div>' +
             '<span class="review-source">Яндекс Карты</span>' +
@@ -791,6 +797,89 @@
     document.head.appendChild(script);
   }
 
+  function renderProblems() {
+    var list = document.querySelector('[data-list="problems"]');
+    var section = document.getElementById('problems');
+    var items = get(cfg, 'problems.items');
+    if (!list) return;
+    if (!Array.isArray(items) || !items.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+    list.innerHTML = items.map(function (item) {
+      return (
+        '<article class="line-card problem-card">' +
+          '<div class="line-icon">' + icon(item.icon || 'alert-triangle', 22) + '</div>' +
+          '<h3 class="card-title">' + esc(item.title) + '</h3>' +
+          '<p class="card-text">' + esc(item.text) + '</p>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function renderProcess() {
+    var list = document.querySelector('[data-list="process"]');
+    var section = document.getElementById('process');
+    var steps = get(cfg, 'process.steps');
+    if (!list) return;
+    if (!Array.isArray(steps) || !steps.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+    var img = document.querySelector('[data-process-img]');
+    var box = document.querySelector('[data-process-media]');
+    var imgSrc = get(cfg, 'process.image');
+    var imgAlt = get(cfg, 'process.imageAlt') || get(cfg, 'brand.name');
+    if (img) {
+      if (imgSrc) img.setAttribute('src', imgSrc);
+      if (imgAlt) img.setAttribute('alt', imgAlt);
+      bindMediaFallback(img, box, get(cfg, 'brand.name'));
+    }
+    list.innerHTML = steps.map(function (step, idx) {
+      var num = String(idx + 1).padStart(2, '0');
+      return (
+        '<li class="process-step">' +
+          '<span class="process-num tabular">' + esc(num) + '</span>' +
+          '<div>' +
+            '<h3 class="card-title">' + esc(step.title) + '</h3>' +
+            '<p class="card-text">' + esc(step.text) + '</p>' +
+          '</div>' +
+        '</li>'
+      );
+    }).join('');
+  }
+
+  function renderCtaBanner() {
+    var section = document.getElementById('cta');
+    if (section && !cfg.ctaBanner) {
+      section.hidden = true;
+    }
+  }
+
+  function initWorksCarousel() {
+    var track = document.querySelector('.works-track');
+    var prevBtn = document.querySelector('[data-works-prev]');
+    var nextBtn = document.querySelector('[data-works-next]');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function syncButtons() {
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+
+    prevBtn.addEventListener('click', function () {
+      track.scrollBy({ left: -Math.round(track.clientWidth * 0.9), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', function () {
+      track.scrollBy({ left: Math.round(track.clientWidth * 0.9), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', syncButtons, { passive: true });
+    window.addEventListener('resize', syncButtons, { passive: true });
+    syncButtons();
+  }
+
   safeRun('icons', hydrateIcons);
   safeRun('text', bindText);
   safeRun('links', bindLinks);
@@ -802,6 +891,10 @@
   safeRun('reviews', renderReviews);
   safeRun('faq', renderFaq);
   safeRun('hours', renderHours);
+  safeRun('problems', renderProblems);
+  safeRun('process', renderProcess);
+  safeRun('cta-banner', renderCtaBanner);
+  safeRun('works-carousel', initWorksCarousel);
   safeRun('quiz', initQuiz);
   safeRun('map', initMapLazy);
   safeRun('sticky-cta', initStickyCta);

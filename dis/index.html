@@ -41,7 +41,7 @@
       <nav class="header-nav" aria-label="Разделы сайта">
         <a href="#quiz">Расчёт</a>
         <a href="#services">Услуги</a>
-        <a href="#works">Работы</a>
+        <a href="#works">Кейсы</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -71,17 +71,23 @@
   </header>
 
   <main>
-    <!-- 2. Hero -->
-    <section class="hero theme-ink" id="hero">
+    <!-- 1. Full-Bleed Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-bg media" data-hero-media>
+        <picture>
+          <source data-hero-wide media="(min-width: 900px)" srcset="assets/img/og.jpg">
+          <img data-hero-img src="assets/img/hero.webp" alt="Автомобиль в боксе детейлинг-студии DIS под LED-освещением" width="1200" height="1500" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow" data-c="hero.eyebrow">Детейлинг-студия в Кашире и Зендиково</p>
+          <p class="section-eyebrow" data-c="hero.eyebrow">Детейлинг-студия в Кашире и Зендиково</p>
           <h1 class="hero-title" data-c="hero.title">Защитная плёнка, полировка и керамика в Кашире и Зендиково</h1>
           <p class="hero-subtitle" data-c="hero.subtitle">Оклейка PPF и смена цвета, химчистка и тонировка в отдельном светлом боксе. Присылаем фото- и видеоотчёт каждого этапа в Telegram или WhatsApp.</p>
 
           <div class="hero-actions" id="hero-cta">
             <a class="btn btn--primary btn--full" href="#quiz">
-              <span>Рассчитать стоимость за 1 минуту</span>
+              <span>Рассчитать стоимость</span>
               <span data-icon="arrow-right" data-icon-size="18"></span>
             </a>
             <a class="btn btn--secondary-dark btn--full" data-link="telegram" href="#" target="_blank" rel="noopener noreferrer">
@@ -93,21 +99,57 @@
               <span>WhatsApp</span>
             </a>
           </div>
-
-          <ul class="hero-facts" data-list="facts"></ul>
         </div>
 
-        <div class="media hero-media" data-hero-media>
-          <img data-hero-img src="assets/img/hero.webp" alt="Автомобиль в боксе детейлинг-студии DIS под LED-освещением" width="1200" height="1500" fetchpriority="high" decoding="async">
+        <aside class="hero-panel" aria-label="Факты о студии">
+          <ul class="hero-facts" data-list="facts"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Problems -->
+    <section class="section" id="problems">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Проблема</p>
+          <h2 class="section-title" data-c="problems.title">Почему машина быстро теряет вид после обычного сервиса</h2>
+        </div>
+
+        <div class="line-grid problems-grid" data-list="problems"></div>
+
+        <a class="problems-note" href="#process">
+          <span data-c="problems.note">Мы выстроили процесс, в котором этих проблем нет</span>
+          <span data-icon="arrow-right" data-icon-size="18"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Process / Solution -->
+    <section class="section section--alt" id="process">
+      <div class="container">
+        <div class="process-grid">
+          <div class="media process-media" data-process-media>
+            <img data-process-img src="assets/img/works/work-2.webp" alt="Полировка кузова в боксе DIS Detailing Studio" width="1200" height="900" loading="lazy" decoding="async">
+          </div>
+
+          <div class="process-body">
+            <div class="section-head">
+              <p class="section-eyebrow">Решение</p>
+              <h2 class="section-title" data-c="process.title">Берём машину под полный контроль</h2>
+              <p class="section-lead" data-c="process.lead">Не просто клеим плёнку — ведём работу от осмотра до выдачи и держим вас в курсе на каждом этапе.</p>
+            </div>
+
+            <ol class="process-steps" data-list="process"></ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Quiz Calculator -->
-    <section class="section theme-ink-2" id="quiz">
+    <!-- 4. Quiz Calculator -->
+    <section class="section" id="quiz">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">01 · Расчёт стоимости</p>
+          <p class="section-eyebrow">Расчёт</p>
           <h2 class="section-title" data-c="quiz.title">Рассчитайте стоимость за 1 минуту</h2>
           <p class="section-lead" data-c="quiz.subtitle">Ответьте на три вопроса — покажем ориентир по цене сразу на странице и соберём заявку для мессенджера.</p>
         </div>
@@ -116,51 +158,81 @@
       </div>
     </section>
 
-    <!-- 4. Services -->
-    <section class="section theme-paper" id="services">
+    <!-- 5. Services -->
+    <section class="section section--alt" id="services">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">02 · Услуги и цены</p>
+          <p class="section-eyebrow">Услуги</p>
           <h2 class="section-title">Услуги и ориентировочные цены</h2>
           <p class="section-lead">Цены ориентировочные: итог зависит от класса автомобиля, состояния лака и выбранных материалов. Точную стоимость называем после осмотра.</p>
         </div>
 
-        <div class="cards-grid" data-list="services"></div>
+        <div class="line-grid services-grid" data-list="services"></div>
       </div>
     </section>
 
-    <!-- 5. Works -->
-    <section class="section theme-paper-2" id="works">
+    <!-- 6. Accent CTA Banner -->
+    <section class="cta-banner" id="cta">
+      <div class="container cta-banner-inner">
+        <div class="cta-banner-copy">
+          <h2 class="cta-banner-title" data-c="ctaBanner.title">Не знаете, что нужно машине?</h2>
+          <p class="cta-banner-text" data-c="ctaBanner.text">Опишите задачу или пришлите фото в Telegram — подскажем решение и ориентир по цене в течение дня.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a class="btn btn--ink" data-link="telegram" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="telegram" data-icon-size="18"></span>
+            <span>Написать в Telegram</span>
+          </a>
+          <a class="btn btn--ink-outline" href="#quiz">
+            <span>Рассчитать стоимость</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Works Carousel -->
+    <section class="section" id="works">
       <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">03 · Выполненные работы</p>
-          <h2 class="section-title">Примеры работ с ценами и сроками</h2>
-          <p class="section-lead">Кейсы из отзывов клиентов студии — что сделали, сколько заняло времени и ориентировочная стоимость.</p>
+        <div class="works-head">
+          <div class="section-head">
+            <p class="section-eyebrow">Кейсы</p>
+            <h2 class="section-title">Примеры работ с ценами и сроками</h2>
+            <p class="section-lead">Кейсы из отзывов клиентов студии — что сделали, сколько заняло времени и ориентировочная стоимость.</p>
+          </div>
+
+          <div class="carousel-nav" aria-label="Навигация по кейсам">
+            <button type="button" class="carousel-btn" data-works-prev aria-label="Предыдущий кейс">
+              <span data-icon="chevron-left" data-icon-size="20"></span>
+            </button>
+            <button type="button" class="carousel-btn" data-works-next aria-label="Следующий кейс">
+              <span data-icon="chevron-right" data-icon-size="20"></span>
+            </button>
+          </div>
         </div>
 
-        <div class="cards-grid" data-list="works"></div>
+        <div class="works-track" data-list="works" tabindex="0" aria-label="Кейсы"></div>
       </div>
     </section>
 
-    <!-- 6. Why Us -->
-    <section class="section theme-ink" id="why">
+    <!-- 8. Why Us -->
+    <section class="section section--alt" id="why">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">04 · Подход к работе</p>
+          <p class="section-eyebrow">Почему мы</p>
           <h2 class="section-title">Почему нам доверяют автомобили</h2>
           <p class="section-lead">То, что клиенты отмечают в отзывах на Яндекс Картах: отчёты по этапам, чистый бокс и внимательная консультация.</p>
         </div>
 
-        <div class="advantages-grid" data-list="advantages"></div>
+        <div class="line-grid advantages-grid" data-list="advantages"></div>
       </div>
     </section>
 
-    <!-- 7. Reviews -->
-    <section class="section theme-paper" id="reviews">
+    <!-- 9. Reviews -->
+    <section class="section" id="reviews">
       <div class="container">
         <div class="reviews-header">
           <div>
-            <p class="section-eyebrow">05 · Отзывы клиентов</p>
+            <p class="section-eyebrow">Отзывы</p>
             <h2 class="section-title">Отзывы с Яндекс Карт</h2>
             <div class="reviews-summary">
               <span class="reviews-score" data-c="yandex.rating">5.0</span>
@@ -177,15 +249,15 @@
           </a>
         </div>
 
-        <div class="cards-grid reviews-grid" data-list="reviews"></div>
+        <div class="line-grid reviews-grid" data-list="reviews"></div>
       </div>
     </section>
 
-    <!-- 8. FAQ -->
-    <section class="section theme-paper-2" id="faq">
+    <!-- 10. FAQ -->
+    <section class="section section--alt" id="faq">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">06 · Частые вопросы</p>
+          <p class="section-eyebrow">Вопросы</p>
           <h2 class="section-title">Вопросы перед записью</h2>
         </div>
 
@@ -193,11 +265,11 @@
       </div>
     </section>
 
-    <!-- 9. Contacts -->
-    <section class="section theme-ink" id="contacts">
+    <!-- 11. Contacts -->
+    <section class="section" id="contacts">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">07 · Контакты</p>
+          <p class="section-eyebrow">Контакты</p>
           <h2 class="section-title">Приезжайте на осмотр и консультацию</h2>
           <p class="section-lead">Осмотрим кузов и салон, подберём плёнку или состав и назовём точную стоимость. Работаем по предварительной записи.</p>
         </div>

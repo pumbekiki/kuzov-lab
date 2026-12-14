@@ -356,6 +356,7 @@ ul, ol {
   display: flex;
   align-items: baseline;
   gap: 8px;
+  min-width: 0;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -367,7 +368,7 @@ ul, ol {
 
 .spec-leader {
   flex: 1 1 auto;
-  min-width: 16px;
+  min-width: 12px;
   border-bottom: 1px dotted var(--c-line-light);
   transform: translateY(-3px);
 }
@@ -377,7 +378,8 @@ ul, ol {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  flex-shrink: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .theme-ink .spec-label,

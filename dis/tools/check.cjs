@@ -266,6 +266,21 @@ async function run() {
     if (!quizOk) hasFailures = true;
 
     await quizCtx.close();
+
+    // Carousel check at 1440x900
+    const carCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const carPage = await carCtx.newPage();
+    await carPage.goto(baseUrl, { waitUntil: 'load' });
+    await carPage.locator('[data-works-next]').click();
+    await carPage.waitForTimeout(600);
+    const carScroll = await carPage.evaluate(() => {
+      const track = document.querySelector('.works-track');
+      return track ? track.scrollLeft : 0;
+    });
+    const carOk = carScroll > 0;
+    console.log(`\n[Carousel @ 1440] ${carOk ? 'OK' : 'FAIL'} (scrollLeft=${carScroll})`);
+    if (!carOk) hasFailures = true;
+    await carCtx.close();
   } finally {
     await browser.close();
     server.close();
